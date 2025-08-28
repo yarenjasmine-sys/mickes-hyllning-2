@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En hyllning till Micke - SYSTEM24</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --text-color: #ffffff;
+            --cat-color: #333333;
+            --cat-glow-color: #00ffc4;
+            --bg-color-start: #0f2027;
+            --bg-color-end: #203a43;
+            --binary-color: #00ffc4;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--bg-color-start), var(--bg-color-end));
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animerade binära koder i bakgrunden */
+        .binary-rain-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .binary-drop {
+            position: absolute;
+            font-size: 1.2rem;
+            color: var(--binary-color);
+            opacity: 0;
+            white-space: pre;
+            text-shadow: 0 0 5px var(--binary-color);
+            animation: binary-fall linear infinite;
+        }
+        @keyframes binary-fall {
+            from { transform: translateY(-100%); opacity: 0; }
+            10% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            to { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            max-width: 90%;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 5vw, 4rem);
+            color: var(--text-color);
+            margin: 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            border-right: .15em solid orange;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end) forwards,
+                       blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: rgb(4, 70, 20); }
+        }
+
+        p {
+            font-size: clamp(0.9rem, 2vw, 1.5rem);
+            color: var(--text-color);
+            margin: 1.5rem 0 0;
+            opacity: 0;
+            animation: fadeIn 2s forwards 3.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cat-programmer {
+            width: 150px;
+            height: 150px;
+            position: relative;
+            margin: 2rem auto 0;
+            opacity: 0;
+            animation: fadeIn 2s forwards 5s, bounce 2s infinite ease-in-out 7s;
+        }
+        .cat-body {
+            width: 100px;
+            height: 80px;
+            background: var(--cat-color);
+            border-radius: 50% 50% 20px 20px;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--cat-glow-color);
+        }
+        .cat-head {
+            width: 80px;
+            height: 70px;
+            background: var(--cat-color);
+            border-radius: 50%;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .cat-ears {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 25px solid var(--cat-color);
+            position: absolute;
+            top: -25px;
+            left: 10px;
+            transform: rotate(-15deg);
+        }
+        .cat-ears.right {
+            left: unset;
+            right: 10px;
+            transform: rotate(15deg);
+        }
+        .cat-computer {
+            width: 80px;
+            height: 50px;
+            background: #2c2c2c;
+            border: 2px solid #555;
+            border-radius: 5px;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            box-shadow: 0 0 15px var(--cat-glow-color);
+        }
+        .cat-computer-screen {
+            width: 90%;
+            height: 80%;
+            background: #000;
+            position: relative;
+        }
+        .code-line {
+            width: 80%;
+            height: 3px;
+            background: var(--cat-glow-color);
+            margin: 5px auto;
+            animation: typing-code 2s infinite steps(20);
+        }
+        .code-line:nth-child(2) {
+            width: 60%;
+            animation-delay: 0.5s;
+        }
+        .code-line:nth-child(3) {
+            width: 90%;
+            animation-delay: 1s;
+        }
+        @keyframes typing-code {
+            0% { transform: scaleX(0); }
+            50% { transform: scaleX(1); }
+            100% { transform: scaleX(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .changing-text {
+            color: var(--cat-glow-color);
+            font-size: clamp(1rem, 3vw, 2rem);
+            margin-top: 1rem;
+            height: 2em;
+            opacity: 0;
+            animation: fadeIn 2s forwards 8s;
+        }
+        
+        .goodbye-box {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--cat-glow-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            color: var(--cat-glow-color);
+            font-size: 1rem;
+            opacity: 0;
+            animation: fadeIn 2s forwards 9.5s;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="binary-rain-container" id="binary-container"></div>
+
+    <div class="container">
+        <h1>Vi vill hylla dig, Micke!</h1>
+        <p>
+            Tack för att du har varit med oss sedan vår första **Console.WriteLine** till vår första publicerade webbapp på Azure.
+            Vi från System24 vill tacka dig för all din kunskap och inspiration Micke.
+        </p>
+
+        <div class="cat-programmer">
+            <div class="cat-body"></div>
+            <div class="cat-head">
+                <div class="cat-ears"></div>
+                <div class="cat-ears right"></div>
+            </div>
+            <div class="cat-computer">
+                <div class="cat-computer-screen">
+                    <div class="code-line"></div>
+                    <div class="code-line"></div>
+                    <div class="code-line"></div>
+                </div>
+            </div>
+        </div>
+        <div class="changing-text"></div>
+    </div>
+    
+    <div class="goodbye-box">
+        Vi kommer sakna att höra "Hej så länge" och även "godmorgon godmorgon"från dig, Micke.
+    </div>
+
+    <script>
+        // JS för att generera binärt regn
+        const binaryContainer = document.getElementById('binary-container');
+        const phrases = ['0', '1'];
+        const numDrops = 150;
+
+        for (let i = 0; i < numDrops; i++) {
+            const drop = document.createElement('div');
+            drop.className = 'binary-drop';
+            drop.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+            drop.style.left = `${Math.random() * 100}%`;
+            drop.style.animationDuration = `${Math.random() * 8 + 4}s`;
+            drop.style.animationDelay = `-${Math.random() * 10}s`;
+            binaryContainer.appendChild(drop);
+        }
+
+        // JS för texten som ändras
+        const changingText = document.querySelector('.changing-text');
+        const dynamicPhrases = [
+            'System24 tackar dig för allt "Hej så länge"!',
+            'Vi är redo att koda!',
+            'Från C# till Azure...',
+            'Tack för allt du lärt oss!',
+            'Du är en grym lärare!',
+            'Code on now!'
+        ];
+        let phraseIndex = 0;
+
+        function updatePhrase() {
+            changingText.textContent = dynamicPhrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % dynamicPhrases.length;
+        }
+
+        // Kör funktionen var 3:e sekund efter att katten dykt upp
+        setTimeout(() => {
+            updatePhrase();
+            setInterval(updatePhrase, 3000);
+        }, 8000);
+    </script>
+</body>
+</html>
